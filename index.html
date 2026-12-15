@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two Brothers Mart — Detergent Distributor & Kirana Store</title>
+  <style>
+    :root {
+      --primary: #0f62fe;
+      --wholesale: #d97706;
+      --wholesale-bg: #fffbeb;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161616;
+      --muted: #525252;
+      --border: #e0e0e0;
+      --green: #198038;
+      --red: #da1e28;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    .container { max-width: 640px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #0f62fe, #002d9c);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; }
+    .brand p { font-size: 0.75rem; opacity: 0.9; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .admin-open-btn {
+      background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px; padding: 7px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .cart-btn {
+      background: #fff; color: var(--primary); border: none; border-radius: 20px;
+      padding: 7px 13px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .badge {
+      background: var(--primary); color: #fff; border-radius: 50%;
+      padding: 2px 6px; font-size: 0.72rem;
+    }
+
+    .mode-box {
+      background: var(--card); margin: 12px; padding: 12px; border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #eef1f6; padding: 4px; border-radius: 10px;
+    }
+    .mode-tab {
+      border: none; padding: 10px 8px; border-radius: 8px; font-weight: 700;
+      font-size: 0.86rem; cursor: pointer; background: transparent; color: var(--muted);
+    }
+    .mode-tab.active-retail { background: var(--primary); color: #fff; }
+    .mode-tab.active-wholesale { background: var(--wholesale); color: #fff; }
+    .mode-info { margin-top: 8px; font-size: 0.79rem; color: var(--muted); text-align: center; }
+    .mode-info.ws { color: #92400e; font-weight: 600; }
+
+    .controls { padding: 0 12px 10px; }
+    .search-input {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.92rem; background: #fff; margin-bottom: 10px;
+    }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid var(--border); background: #fff; padding: 7px 14px;
+      border-radius: 20px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 4px 12px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 12px;
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-main { display: flex; gap: 12px; align-items: flex-start; }
+    .prod-img {
+      width: 78px; height: 78px; border-radius: 10px; object-fit: cover;
+      background: #eef2ff; border: 1px solid var(--border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    }
+    .prod-details { flex: 1; min-width: 0; }
+    .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 6px; background: #e8f0fe; color: var(--primary); margin-bottom: 4px;
+    }
+    .tag.scheme { background: #fef3c7; color: #92400e; }
+    .tag.out { background: #fee2e2; color: var(--red); }
+    .prod-title { font-size: 0.98rem; font-weight: 700; line-height: 1.3; }
+    .prod-unit { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--green); }
+    .mrp { font-size: 0.8rem; color: #8d8d8d; text-decoration: line-through; margin-left: 5px; }
+    .slabs {
+      background: var(--wholesale-bg); border: 1px dashed #f59e0b;
+      padding: 7px 10px; border-radius: 8px; font-size: 0.77rem; color: #78350f;
+    }
+
+    .add-btn {
+      background: var(--primary); color: #fff; border: none; padding: 8px 16px;
+      border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .add-btn.ws { background: var(--wholesale); }
+    .add-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+    .qty-box {
+      display: flex; align-items: center; gap: 10px; background: #eef1f6;
+      padding: 4px 8px; border-radius: 8px;
+    }
+    .qty-btn {
+      width: 28px; height: 28px; border: none; border-radius: 6px; background: #fff;
+      font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--green);
+      color: #fff; padding: 14px 16px; display: none; justify-content: space-between;
+      align-items: center; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.15); cursor: pointer;
+    }
+    .bottom-bar.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
+      align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 640px; max-height: 92vh;
+      border-radius: 16px 16px 0 0; padding: 18px; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; padding: 4px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #f0f0f0; gap: 8px;
+    }
+    .form-group { margin-top: 10px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #333; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;
+    }
+    .loc-box {
+      margin-top: 10px; padding: 10px; border-radius: 10px; background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+    }
+    .loc-btn {
+      width: 100%; background: #0f62fe; color: #fff; border: none; padding: 10px;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .loc-status { margin-top: 6px; font-size: 0.8rem; color: #1e3a8a; }
+    .upi-box {
+      margin-top: 8px; padding: 10px; background: #ecfdf5; border: 1px dashed #10b981;
+      border-radius: 8px; font-size: 0.84rem; display: none;
+    }
+    .wa-btn {
+      width: 100%; margin-top: 14px; background: #25D366; color: #fff; border: none;
+      padding: 13px; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+
+    .admin-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .admin-tab {
+      padding: 9px 6px; border: 1px solid var(--border); background: #f4f6f9;
+      border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .admin-tab.active { background: #161616; color: #fff; border-color: #161616; }
+    .admin-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      margin-bottom: 10px; background: #fafafa;
+    }
+    .admin-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn-sm {
+      padding: 6px 10px; border-radius: 6px; border: none; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn-edit { background: #e0e7ff; color: #1d4ed8; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+    .btn-primary {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; margin-top: 10px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preview-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; margin-top: 6px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-top">
+    <div class="brand">
+      <h1 id="storeTitle">Two Brothers Mart</h1>
+      <p id="storeTagline">Detergent Distributor & Kirana Store</p>
+    </div>
+    <div class="header-actions">
+      <button class="admin-open-btn" onclick="openAdmin()">⚙️ Admin</button>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span class="badge" id="topBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="mode-box">
+    <div class="mode-tabs">
+      <button class="mode-tab active-retail" id="btnRetail" onclick="setMode('retail')">
+        🛒 Retail (Grahak)
+      </button>
+      <button class="mode-tab" id="btnWholesale" onclick="setMode('wholesale')">
+        🏭 Wholesale (Dukandar)
+      </button>
+    </div>
+    <p class="mode-info" id="modeInfo">
+      Ghar ke liye single pack aur kirana saaman retail rate par order karein.
+    </p>
+  </div>
+
+  <div class="controls">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search detergent, atta, oil, dal..." oninput="renderProducts()" />
+    <div class="cats" id="catTabs"></div>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<div class="bottom-bar" id="bottomBar" onclick="openCart()">
+  <div>
+    <strong id="barCount">0 Items</strong> • <span id="barMode">Retail</span>
+  </div>
+  <div>
+    <strong id="barTotal">₹0</strong> → View Bill
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Your Order Bill</h3>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div style="margin-top:12px; font-size:1.05rem; font-weight:800; display:flex; justify-content:space-between;">
+      <span>Total Payable:</span>
+      <span id="modalTotal">₹0</span>
+    </div>
+
+    <div class="form-group">
+      <label id="nameLabel">Customer Name *</label>
+      <input type="text" id="custName" placeholder="Apna naam ya dukaan ka naam likhein" />
+    </div>
+    <div class="form-group">
+      <label>Mobile Number *</label>
+      <input type="tel" id="custPhone" placeholder="10-digit mobile number" />
+    </div>
+    <div class="form-group">
+      <label>Delivery Address / Market Area *</label>
+      <input type="text" id="custAddress" placeholder="Gaon / Mohalla / Market ka pata" />
+    </div>
+
+    <div class="loc-box">
+      <button type="button" class="loc-btn" onclick="captureCustomerLocation()">
+        📍 Meri Live GPS Location Jodein (Delivery ke liye)
+      </button>
+      <div class="loc-status" id="locStatus">
+        Location button dabane se delivery boy aur distributor ko aapka exact Google Map rasta milega.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Payment Mode</label>
+      <select id="payMode" onchange="toggleUpiBox()">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="UPI Payment">UPI Payment</option>
+      </select>
+    </div>
+    <div class="upi-box" id="upiBox"></div>
+
+    <button class="wa-btn" onclick="sendWhatsAppOrder()">📲 Order on WhatsApp</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⚙️ Store Admin Panel</h3>
+      <button class="close-btn" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="tabProd" onclick="switchAdminTab('products')">📦 Saman & Rate</button>
+      <button class="admin-tab" id="tabAdd" onclick="switchAdminTab('form')">➕ Naya / Edit</button>
+      <button class="admin-tab" id="tabSet" onclick="switchAdminTab('settings')">🏪 Settings</button>
+    </div>
+
+    <div id="adminProductsView"></div>
+
+    <div id="adminFormView" style="display:none;">
+      <input type="hidden" id="editProdId" />
+      <div class="form-group">
+        <label>Saman ki Photo (Gallery se chunein)</label>
+        <input type="file" id="prodPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
+        <img id="photoPreview" class="preview-thumb" style="display:none;" />
+        <input type="hidden" id="prodPhotoData" />
+      </div>
+      <div class="form-group">
+        <label>Saman ka Naam *</label>
+        <input type="text" id="fName" placeholder="Jaise: Sky Detergent Powder (1 kg)" />
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label>Category *</label>
+          <input type="text" id="fCat" placeholder="Detergent / Kirana" />
+        </div>
+        <div class="form-group">
+          <label>Stock Status</label>
+          <select id="fStock">
+            <option value="true">In Stock (Available)</option>
+            <option value="false">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="margin:12px 0; border:none; border-top:1px solid #eee;" />
+      <strong style="font-size:0.85rem; color:var(--primary);">🛒 Retail (Single Pack) Details</strong>
+      <div class="form-group">
+        <label>Retail Pack Unit</label>
+        <input type="text" id="fRetUnit" placeholder="Jaise: 1 kg Pouch" />
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label>MRP (₹)</label>
+          <input type="number" id="fRetMrp" placeholder="85" />
+        </div>
+        <div class="form-group">
+          <label>Aapka Retail Rate (₹) *</label>
+          <input type="number" id="fRetPrice" placeholder="72" />
+        </div>
+      </div>
+
+      <hr style="margin:12px 0; border:none; border-top:1px solid #eee;" />
+      <strong style="font-size:0.85rem; color:var(--wholesale);">🏭 Wholesale (Bori / Carton) Details</strong>
+      <div class="two-col">
+        <div class="form-group">
+          <label>Wholesale Mein Bechein?</label>
+          <select id="fWsAvail">
+            <option value="true">Haan (Yes)</option>
+            <option value="false">Nahi (Sirf Retail)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Min Bags / Carton</label>
+          <input type="number" id="fMinBags" value="2" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Wholesale Packing Unit</label>
+        <input type="text" id="fWsUnit" placeholder="Jaise: 1 Bag (25 kg = 25 × 1kg)" />
+      </div>
+      <div class="form-group">
+        <label>Dukandar Scheme / Offer Banner</label>
+        <input type="text" id="fScheme" placeholder="Jaise: 5+ Bags par ₹50/bag discount" />
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label>Slab 1 Rate (₹/bag)</label>
+          <input type="number" id="fSlab1" placeholder="1450" />
+        </div>
+        <div class="form-group">
+          <label>5+ Bags Rate (₹/bag)</label>
+          <input type="number" id="fSlab2" placeholder="1400" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>10+ Bags Rate (₹/bag - Optional)</label>
+        <input type="number" id="fSlab3" placeholder="1350" />
+      </div>
+
+      <button class="btn-primary" onclick="saveProductFromForm()">💾 Save Saman & Rate</button>
+    </div>
+
+    <div id="adminSettingsView" style="display:none;">
+      <div class="form-group">
+        <label>Dukaan / Mart ka Naam</label>
+        <input type="text" id="sName" />
+      </div>
+      <div class="form-group">
+        <label>Tagline</label>
+        <input type="text" id="sTagline" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number (91 ke saath)</label>
+        <input type="tel" id="sWhatsapp" />
+      </div>
+      <div class="form-group">
+        <label>UPI ID (Online payment ke liye)</label>
+        <input type="text" id="sUpi" placeholder="example@upi" />
+      </div>
+      <div class="form-group">
+        <label>Admin Login PIN</label>
+        <input type="text" id="sPin" maxlength="6" />
+      </div>
+
+      <div class="loc-box">
+        <strong style="font-size:0.84rem;">🏪 Apni Dukaan / Godown ki GPS Location</strong>
+        <p style="font-size:0.76rem; color:#444; margin:4px 0 8px;">
+          Ise set karne se jab customer order karega toh aapko pata chalega ki woh aapki dukaan se kitne km door hai.
+        </p>
+        <button type="button" class="loc-btn" onclick="setStoreLocation()">📍 Meri Dukaan ki Current Location Set Karein</button>
+        <div class="loc-status" id="storeLocInfo">Abhi set nahi hai</div>
+      </div>
+
+      <div class="form-group">
+        <label>Live Cloud Sync URL (Optional — Firebase RTDB URL)</label>
+        <input type="url" id="sCloudUrl" placeholder="https://your-project.firebaseio.com" />
+        <small style="color:#666; font-size:0.74rem;">
+          Bina iske changes aapke phone par save honge. Firebase URL dalne se sabhi customers ke phone par live update dikhega.
+        </small>
+      </div>
+
+      <button class="btn-primary" onclick="saveStoreSettings()">✅ Save All Settings</button>
+      <button class="btn-primary" style="background:#525252;" onclick="resetDefaultData()">🔄 Default Sample Items Wapas Layein</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "two_brothers_mart_v2";
+  const HARDCODED_CLOUD_URL = "";
+
+  const DEFAULT_DATA = {
+    settings: {
+      storeName: "Two Brothers Mart",
+      tagline: "Detergent Distributor & Kirana Store",
+      whatsapp: "917985728417",
+      upiId: "",
+      adminPin: "1234",
+      storeLat: null,
+      storeLng: null,
+      cloudUrl: HARDCODED_CLOUD_URL
+    },
+    products: [
+      {
+        id: "det-1kg",
+        name: "Sky Detergent Powder (1 kg Pack)",
+        category: "Detergent",
+        emoji: "🧼",
+        photo: "",
+        inStock: true,
+        retailUnit: "1 kg Pouch",
+        retailMrp: 85,
+        retailPrice: 72,
+        wholesaleAvailable: true,
+        wholesaleUnit: "1 Bag (25 kg = 25 × 1kg)",
+        minBags: 2,
+        schemeText: "Dukandar Scheme: 5+ Bags par ₹50/bag extra discount!",
+        slabs: [
+          { min: 2, price: 1450, label: "2–4 Bags: ₹1,450/bag" },
+          { min: 5, price: 1400, label: "5–9 Bags: ₹1,400/bag" },
+          { min: 10, price: 1350, label: "10+ Bags: ₹1,350/bag" }
+        ]
+      },
+      {
+        id: "det-500g",
+        name: "Sky Detergent Powder (500g Pack)",
+        category: "Detergent",
+        emoji: "🫧",
+        photo: "",
+        inStock: true,
+        retailUnit: "500g Pouch",
+        retailMrp: 45,
+        retailPrice: 38,
+        wholesaleAvailable: true,
+        wholesaleUnit: "1 Bag (25 kg = 50 × 500g)",
+        minBags: 2,
+        schemeText: "Fast Moving Pack • High Retail Margin",
+        slabs: [
+          { min: 2, price: 1480, label: "2–4 Bags: ₹1,480/bag" },
+          { min: 5, price: 1430, label: "5+ Bags: ₹1,430/bag" }
+        ]
+      },
+      {
+        id: "det-5kg",
+        name: "Sky Detergent Family Pack (5 kg)",
+        category: "Detergent",
+        emoji: "🧺",
+        photo: "",
+        inStock: true,
+        retailUnit: "5 kg Bucket / Bag",
+        retailMrp: 390,
