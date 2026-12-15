@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Two Brothers Mart</title>
+<style>
+:root{--p:#0f62fe;--w:#d97706;--wb:#fffbeb;--bg:#f4f6f9;--c:#fff;--t:#161616;--m:#525252;--b:#e0e0e0;--g:#198038;--r:#da1e28}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:85px}
+.wrap{max-width:640px;margin:0 auto}
+header{background:linear-gradient(135deg,#0f62fe,#002d9c);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand h1{font-size:1.15rem;font-weight:800}
+.brand p{font-size:.75rem;opacity:.9;margin-top:2px}
+.hbtns{display:flex;gap:8px;align-items:center}
+.adm-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.crt-btn{background:#fff;color:var(--p);border:none;border-radius:20px;padding:7px 13px;font-weight:800;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:5px}
+.bdg{background:var(--p);color:#fff;border-radius:50%;padding:2px 6px;font-size:.72rem}
+.mbox{background:var(--c);margin:12px;padding:12px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#eef1f6;padding:4px;border-radius:10px}
+.mtab{border:none;padding:10px 8px;border-radius:8px;font-weight:700;font-size:.86rem;cursor:pointer;background:transparent;color:var(--m)}
+.mtab.ar{background:var(--p);color:#fff}
+.mtab.aw{background:var(--w);color:#fff}
+.minfo{margin-top:8px;font-size:.79rem;color:var(--m);text-align:center}
+.minfo.ws{color:#92400e;font-weight:600}
+.ctrl{padding:0 12px 10px}
+.sinp{width:100%;padding:11px 14px;border:1px solid var(--b);border-radius:10px;font-size:.92rem;background:#fff;margin-bottom:10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cats::-webkit-scrollbar{display:none}
+.cbtn{border:1px solid var(--b);background:#fff;padding:7px 14px;border-radius:20px;font-size:.82rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.cbtn.act{background:var(--t);color:#fff;border-color:var(--t)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;padding:4px 12px}
+.card{background:var(--c);border-radius:12px;padding:12px;border:1px solid var(--b);display:flex;flex-direction:column;gap:8px}
+.cmain{display:flex;gap:12px;align-items:flex-start}
+.pimg{width:76px;height:76px;border-radius:10px;object-fit:cover;background:#eef2ff;border:1px solid var(--b);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.pdet{flex:1;min-width:0}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#e8f0fe;color:var(--p);margin-bottom:4px}
+.tag.sch{background:#fef3c7;color:#92400e}
+.tag.out{background:#fee2e2;color:var(--r)}
+.ptitle{font-size:.98rem;font-weight:700;line-height:1.3}
+.punit{font-size:.8rem;color:var(--m);margin-top:2px}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-size:1.15rem;font-weight:800;color:var(--g)}
+.mrp{font-size:.8rem;color:#8d8d8d;text-decoration:line-through;margin-left:5px}
+.slabs{background:var(--wb);border:1px dashed #f59e0b;padding:7px 10px;border-radius:8px;font-size:.77rem;color:#78350f}
+.abtn{background:var(--p);color:#fff;border:none;padding:8px 15px;border-radius:8px;font-weight:700;font-size:.84rem;cursor:pointer}
+.abtn.ws{background:var(--w)}
+.abtn:disabled{background:#9ca3af}
+.qbox{display:flex;align-items:center;gap:10px;background:#eef1f6;padding:4px 8px;border-radius:8px}
+.qbtn{width:28px;height:28px;border:none;border-radius:6px;background:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.bbar{position:fixed;bottom:0;left:0;right:0;background:var(--g);color:#fff;padding:14px 16px;display:none;justify-content:space-between;align-items:center;z-index:60;cursor:pointer}
+.bbar.show{display:flex}
+.mbk{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.mbk.open{display:flex}
+.modal{background:#fff;width:100%;max-width:640px;max-height:92vh;border-radius:16px 16px 0 0;padding:18px;overflow-y:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);padding-bottom:10px;margin-bottom:12px}
+.xbtn{background:none;border:none;font-size:1.4rem;cursor:pointer}
+.citem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;gap:8px}
+.fg{margin-top:10px}
+.fg label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:#333}
+.fg input,.fg select{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;font-size:.9rem}
+.lbox{margin-top:10px;padding:10px;border-radius:10px;background:#f0f7ff;border:1px solid #bfdbfe}
+.lbtn{width:100%;background:var(--p);color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;font-size:.86rem;cursor:pointer}
+.lstat{margin-top:6px;font-size:.79rem;color:#1e3a8a}
+.ubox{margin-top:8px;padding:10px;background:#ecfdf5;border:1px dashed #10b981;border-radius:8px;font-size:.84rem;display:none}
+.wabtn{width:100%;margin-top:14px;background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer}
+.atabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+.atab{padding:9px 6px;border:1px solid var(--b);background:#f4f6f9;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer}
+.atab.act{background:#161616;color:#fff;border-color:#161616}
+.acard{border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:10px;background:#fafafa}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bsm{padding:6px 10px;border-radius:6px;border:none;font-size:.78rem;font-weight:700;cursor:pointer}
+.bed{background:#e0e7ff;color:#1d4ed8}
+.bdl{background:#fee2e2;color:#b91c1c}
+.bpri{width:100%;background:var(--p);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer;margin-top:10px}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.thumb{width:64px;height:64px;border-radius:8px;object-fit:cover;margin-top:6px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap htop">
+    <div class="brand">
+      <h1 id="sTitle">Two Brothers Mart</h1>
+      <p id="sTag">Detergent Distributor & Kirana Store</p>
+    </div>
+    <div class="hbtns">
+      <button class="adm-btn" onclick="openAdmin()">⚙️ Admin</button>
+      <button class="crt-btn" onclick="openCart()">🛒 <span class="bdg" id="tBdg">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mbox">
+    <div class="mtabs">
+      <button class="mtab ar" id="bRet" onclick="setMode('retail')">🛒 Retail (Grahak)</button>
+      <button class="mtab" id="bWs" onclick="setMode('wholesale')">🏭 Wholesale (Dukandar)</button>
+    </div>
+    <p class="minfo" id="mInfo">Ghar ke liye single pack aur kirana saaman retail rate par order karein.</p>
+  </div>
+
+  <div class="ctrl">
+    <input type="text" class="sinp" id="sInp" placeholder="Search detergent, atta, oil, dal..." oninput="renderProducts()" />
+    <div class="cats" id="cTabs"></div>
+  </div>
+
+  <div class="grid" id="pGrid"></div>
+</div>
+
+<div class="bbar" id="bBar" onclick="openCart()">
+  <div><strong id="bCnt">0 Items</strong> • <span id="bMod">RETAIL</span></div>
+  <div><strong id="bTot">₹0</strong> → View Bill</div>
+</div>
+
+<div class="mbk" id="cModal">
+  <div class="modal">
+    <div class="mhead"><h3 id="mTitle">Order Bill</h3><button class="xbtn" onclick="closeCart()">✕</button></div>
+    <div id="cList"></div>
+    <div style="margin-top:12px;font-size:1.05rem;font-weight:800;display:flex;justify-content:space-between">
+      <span>Total Payable:</span><span id="mTot">₹0</span>
+    </div>
+    <div class="fg"><label id="nLbl">Customer Name *</label><input type="text" id="cName" placeholder="Naam ya dukaan ka naam" /></div>
+    <div class="fg"><label>Mobile Number *</label><input type="tel" id="cPhone" placeholder="10-digit mobile number" /></div>
+    <div class="fg"><label>Delivery Address / Market *</label><input type="text" id="cAddr" placeholder="Gaon / Mohalla / Market ka pata" /></div>
+    <div class="lbox">
+      <button type="button" class="lbtn" onclick="getCustLoc()">📍 Meri Live GPS Location Jodein</button>
+      <div class="lstat" id="lStat">Location button dabane se delivery ke liye aapka Google Map rasta milega.</div>
+    </div>
+    <div class="fg">
+      <label>Payment Mode</label>
+      <select id="pMode" onchange="toggleUpi()">
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="UPI Payment">UPI Payment</option>
+      </select>
+    </div>
+    <div class="ubox" id="uBox"></div>
+    <button class="wabtn" onclick="sendWA()">📲 Order on WhatsApp</button>
+  </div>
+</div>
+
+<div class="mbk" id="aModal">
+  <div class="modal">
+    <div class="mhead"><h3>⚙️ Store Admin Panel</h3><button class="xbtn" onclick="closeAdmin()">✕</button></div>
+    <div class="atabs">
+      <button class="atab act" id="tProd" onclick="aTab('prod')">📦 Saman & Rate</button>
+      <button class="atab" id="tForm" onclick="aTab('form')">➕ Naya / Edit</button>
+      <button class="atab" id="tSet" onclick="aTab('set')">🏪 Settings</button>
+    </div>
+    <div id="vProd"></div>
+    <div id="vForm" style="display:none">
+      <input type="hidden" id="eId" />
+      <div class="fg">
+        <label>Saman ki Photo (Gallery se chunein)</label>
+        <input type="file" id="fFile" accept="image/*" onchange="onPhoto(event)" />
+        <img id="pPrev" class="thumb" style="display:none" />
+        <input type="hidden" id="fPhoto" />
+      </div>
+      <div class="fg"><label>Saman ka Naam *</label><input type="text" id="fName" placeholder="Sky Detergent Powder (1 kg)" /></div>
+      <div class="tcol">
+        <div class="fg"><label>Category *</label><input type="text" id="fCat" placeholder="Detergent" /></div>
+        <div class="fg"><label>Stock</label><select id="fStk"><option value="true">In Stock</option><option value="false">Out of Stock</option></select></div>
+      </div>
+      <div class="fg"><label>Retail Pack Unit</label><input type="text" id="fRUnit" placeholder="1 kg Pouch" /></div>
+      <div class="tcol">
+        <div class="fg"><label>MRP (₹)</label><input type="number" id="fMrp" placeholder="85" /></div>
+        <div class="fg"><label>Retail Rate (₹) *</label><input type="number" id="fRPrice" placeholder="72" /></div>
+      </div>
+      <div class="tcol">
+        <div class="fg"><label>Wholesale Mein Bechein?</label><select id="fWs"><option value="true">Haan</option><option value="false">Nahi</option></select></div>
+        <div class="fg"><label>Min Bags / Carton</label><input type="number" id="fMin" value="2" /></div>
+      </div>
+      <div class="fg"><label>Wholesale Packing Unit</label><input type="text" id="fWUnit" placeholder="1 Bag (25 kg)" /></div>
+      <div class="fg"><label>Dukandar Scheme / Offer</label><input type="text" id="fSch" placeholder="5+ Bags par ₹50/bag discount" /></div>
+      <div class="tcol">
+        <div class="fg"><label>Slab 1 Rate (₹/bag)</label><input type="number" id="fS1" placeholder="1450" /></div>
+        <div class="fg"><label>5+ Bags Rate (₹/bag)</label><input type="number" id="fS2" placeholder="1400" /></div>
+      </div>
+      <div class="fg"><label>10+ Bags Rate (₹/bag)</label><input type="number" id="fS3" placeholder="1350" /></div>
+      <button class="bpri" onclick="saveProd()">💾 Save Saman & Rate</button>
+    </div>
+    <div id="vSet" style="display:none">
+      <div class="fg"><label>Mart ka Naam</label><input type="text" id="stName" /></div>
+      <div class="fg"><label>Tagline</label><input type="text" id="stTag" /></div>
+      <div class="fg"><label>WhatsApp Number (91 ke saath)</label><input type="tel" id="stWa" /></div>
+      <div class="fg"><label>UPI ID</label><input type="text" id="stUpi" placeholder="name@upi" /></div>
+      <div class="fg"><label>Admin PIN</label><input type="text" id="stPin" maxlength="6" /></div>
+      <div class="lbox">
+        <strong style="font-size:.83rem">🏪 Apni Dukaan / Godown ki Location</strong>
+        <button type="button" class="lbtn" style="margin-top:6px" onclick="setStoreLoc()">📍 Meri Dukaan ki Location Set Karein</button>
+        <div class="lstat" id="stLocInfo">Abhi set nahi hai</div>
+      </div>
+      <div class="fg"><label>Firebase Sync URL (Optional)</label><input type="url" id="stUrl" placeholder="https://your-app.firebaseio.com" /></div>
+      <button class="bpri" onclick="saveSet()">✅ Save Settings</button>
+      <button class="bpri" style="background:#525252" onclick="resetAll()">🔄 Default Items Wapas Layein</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY="tbm_store_v3";
+const DEF={
+  set:{name:"Two Brothers Mart",tag:"Detergent Distributor & Kirana Store",wa:"917985728417",upi:"",pin:"1234",lat:null,lng:null,url:""},
+  prods:[
+    {id:"d1",name:"Sky Detergent Powder (1 kg)",cat:"Detergent",em:"🧼",photo:"",stk:true,rUnit:"1 kg Pouch",mrp:85,rPrice:72,ws:true,wUnit:"1 Bag (25 kg = 25×1kg)",min:2,sch:"5+ Bags par ₹50/bag discount!",slabs:[{min:2,p:1450,l:"2–4 Bags: ₹1,450/bag"},{min:5,p:1400,l:"5–9 Bags: ₹1,400/bag"},{min:10,p:1350,l:"10+ Bags: ₹1,350/bag"}]},
+    {id:"d2",name:"Sky Detergent Powder (500g)",cat:"Detergent",em:"🫧",photo:"",stk:true,rUnit:"500g Pouch",mrp:45,rPrice:38,ws:true,wUnit:"1 Bag (25 kg = 50×500g)",min:2,sch:"High Margin Fast Moving Pack",slabs:[{min:2,p:1480,l:"2–4 Bags: ₹1,480/bag"},{min:5,p:1430,l:"5+ Bags: ₹1,430/bag"}]},
+    {id:"d3",name:"Sky Detergent Family Pack (5 kg)",cat:"Detergent",em:"🧺",photo:"",stk:true,rUnit:"5 kg Pack",mrp:390,rPrice:330,ws:true,wUnit:"1 Bora (30 kg = 6×5kg)",min:2,sch:"10 Bora par 1 Pack Free!",slabs:[{min:2,p:1680,l:"2–4 Bora: ₹1,680/bora"},{min:5,p:1620,l:"5+ Bora: ₹1,620/bora"}]},
+    {id:"k1",name:"Chakki Fresh Atta",cat:"Atta & Dal",em:"🌾",photo:"",stk:true,rUnit:"10 kg Bag",mrp:420,rPrice:375,ws:true,wUnit:"1 Katta (50 kg)",min:2,sch:"Wholesale Rate",slabs:[{min:2,p:1750,l:"2+ Katta: ₹1,750/katta"}]},
+    {id:"k2",name:"Mustard Oil (Kachi Ghani)",cat:"Oil & Ghee",em:"🫗",photo:"",stk:true,rUnit:"1 Litre Bottle",mrp:165,rPrice:148,ws:true,wUnit:"1 Carton (12×1L)",min:1,sch:"Carton Rate",slabs:[{min:1,p:1690,l:"1–4 Carton: ₹1,690/ctn"},{min:5,p:1660,l:"5+ Carton: ₹1,660/ctn"}]},
+    {id:"k3",name:"Refined Sugar (Cheeni)",cat:"Daily Kirana",em:"🍚",photo:"",stk:true,rUnit:"1 kg Pack",mrp:50,rPrice:44,ws:true,wUnit:"1 Bora (50 kg)",min:1,sch:"Mandi Rate",slabs:[{min:1,p:2050,l:"1+ Bora: ₹2,050/bora"}]}
+  ]
+};
+let db=loadDB(),mode="retail",cat="All",cart={},gps=null;
+function loadDB(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+async function saveDB(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  bootUI();
+  const u=(db.set.url||"").trim().replace(/\/$/,"");
+  if(u){try{await fetch(u+"/mart.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(db)})}catch(e){}}
+}
+async function syncCloud(){
+  const u=(db.set.url||"").trim().replace(/\/$/,"");
+  if(!u)return;
+  try{const r=await fetch(u+"/mart.json");if(r.ok){const d=await r.json();if(d&&d.prods){db=d;localStorage.setItem(KEY,JSON.stringify(db));bootUI()}}}catch(e){}
+}
+function wsPrice(p,q){if(!p.slabs||!p.slabs.length)return p.rPrice;let v=p.slabs[0].p;for(const s of p.slabs)if(q>=s.min)v=s.p;return v}
+function setMode(m){
+  if(mode===m)return;mode=m;cart={};
+  document.getElementById("bRet").className=m==="retail"?"mtab ar":"mtab";
+  document.getElementById("bWs").className=m==="wholesale"?"mtab aw":"mtab";
+  const inf=document.getElementById("mInfo");
+  inf.className=m==="retail"?"minfo":"minfo ws";
+  inf.textContent=m==="retail"?"Ghar ke liye single pack aur kirana saaman retail rate par order karein.":"Dukandaron ke liye Bag / Bora wholesale rate — zyada bags par automatic discount!";
+  document.getElementById("nLbl").textContent=m==="retail"?"Customer Name *":"Dukaan / Retailer ka Naam *";
+  renderProducts();updCart();
+}
+function renderCats(){
+  const cs=["All",...new Set(db.prods.map(p=>p.cat))];
+  if(!cs.includes(cat))cat="All";
+  document.getElementById("cTabs").innerHTML=cs.map(c=>`<button class="cbtn ${cat===c?'act':''}" onclick="selCat('${c}')">${c}</button>`).join("");
+}
+function selCat(c){cat=c;renderCats();renderProducts()}
+function chQty(id,d){
+  const p=db.prods.find(x=>x.id===id);if(!p||p.stk===false)return;
+  const mn=mode==="wholesale"?(p.min||1):1,cur=cart[id]||0;
+  if(cur===0&&d>0)cart[id]=mn;
+  else{const nx=cur+d;if(nx<mn)delete cart[id];else cart[id]=nx}
+  renderProducts();updCart();
+}
+function renderProducts(){
+  const q=document.getElementById("sInp").value.toLowerCase();
+  const ls=db.prods.filter(p=>(mode!=="wholesale"||p.ws)&&(cat==="All"||p.cat===cat)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+  const g=document.getElementById("pGrid");
+  if(!ls.length){g.innerHTML=`<p style="text-align:center;color:#666;padding:20px">Koi item nahi mila.</p>`;return}
+  g.innerHTML=ls.map(p=>{
+    const qty=cart[p.id]||0,isW=mode==="wholesale",ok=p.stk!==false;
+    const unit=isW?p.wUnit:p.rUnit,pr=isW?wsPrice(p,qty||p.min):p.rPrice;
+    const tag=!ok?`<span class="tag out">Out of Stock</span>`:(isW&&p.sch?`<span class="tag sch">🎁 ${p.sch}</span>`:`<span class="tag">${p.cat}</span>`);
+    const img=p.photo?`<img src="${p.photo}" class="pimg" />`:`<div class="pimg">${p.em||"📦"}</div>`;
+    const slb=isW&&p.slabs&&p.slabs.length?`<div class="slabs">📊 <strong>Rates:</strong> ${p.slabs.map(s=>s.l).join(" | ")}</div>`:"";
+    const btn=!ok?`<button class="abtn" disabled>Unavailable</button>`:(qty===0?`<button class="abtn ${isW?'ws':''}" onclick="chQty('${p.id}',1)">+ Add ${isW?`(${p.min} min)`:''}</button>`:`<div class="qbox"><button class="qbtn" onclick="chQty('${p.id}',-1)">−</button><strong>${qty}</strong><button class="qbtn" onclick="chQty('${p.id}',1)">+</button></div>`);
+    return `<div class="card"><div class="cmain">${img}<div class="pdet">${tag}<div class="ptitle">${p.name}</div><div class="punit">${unit}</div><div class="prow"><div><span class="price">₹${pr}</span>${!isW&&p.mrp?`<span class="mrp">₹${p.mrp}</span>`:`<span style="font-size:.75rem;color:#666"> / unit</span>`}</div>${btn}</div></div></div>${slb}</div>`;
+  }).join("");
+}
+function cartSum(){
+  let cnt=0,tot=0,its=[];
+  for(const[id,q]of Object.entries(cart)){
+    const p=db.prods.find(x=>x.id===id);if(!p)continue;
+    const r=mode==="wholesale"?wsPrice(p,q):p.rPrice,s=r*q;
+    cnt+=q;tot+=s;its.push({p,q,r,s});
+  }
+  return{cnt,tot,its};
+}
+function updCart(){
+  const{cnt,tot}=cartSum();
+  document.getElementById("tBdg").textContent=cnt;
+  const b=document.getElementById("bBar");
+  if(cnt>0){b.classList.add("show");document.getElementById("bCnt").textContent=cnt+(mode==="wholesale"?" Bags":" Items");document.getElementById("bMod").textContent=mode.toUpperCase();document.getElementById("bTot").textContent="₹"+tot}
+  else b.classList.remove("show");
+}
+function openCart(){
+  const{its,tot}=cartSum();
+  document.getElementById("mTitle").textContent=db.set.name+" — "+mode.toUpperCase()+" Bill";
+  document.getElementById("cList").innerHTML=its.length?its.map(i=>`<div class="citem"><div><strong>${i.p.name}</strong><div style="font-size:.8rem;color:#555">${i.q} × ₹${i.r}</div></div><div style="display:flex;align-items:center;gap:8px"><button class="qbtn" onclick="chQty('${i.p.id}',-1);openCart()">−</button><strong>₹${i.s}</strong><button class="qbtn" onclick="chQty('${i.p.id}',1);openCart()">+</butto
